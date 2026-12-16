@@ -297,7 +297,8 @@ def read_metamodel(path: Path | str) -> MetamodelInfo:
     if not rows:
         raise DeriveError(
             f"{source.name} declares no arch:Metamodel. A manifest is an instance "
-            f"typed <{CORE_NS}Metamodel>; see linked-archi-meta/examples/custom-metamodel/."
+            f"typed <{CORE_NS}Metamodel>; see site/examples/custom-metamodel/ in "
+            "linked-archi/meta-index."
         )
 
     info = MetamodelInfo(namespaces=namespaces)

@@ -1,7 +1,7 @@
 # A custom metamodel, as a profile.
 #
-# Mirrors linked-archi-meta/examples/custom-metamodel/, which extends ArchiMate
-# 4.0 with cp:Microservice, cp:API, cp:MessageBroker, cp:Container and
+# Mirrors site/examples/custom-metamodel/ of linked-archi/meta-index, which extends
+# ArchiMate 4.0 with cp:Microservice, cp:API, cp:MessageBroker, cp:Container and
 # cp:resilienceLevel, and declares them through an arch:Metamodel manifest.
 #
 # This file is what `linked-archi-profile derive` produces from that manifest
