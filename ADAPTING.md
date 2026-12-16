@@ -92,7 +92,7 @@ yet; it composes `core/view-contents` and is affected the same way.
 
 ## The five-step path
 
-Worked end to end against the [custom-metamodel example](https://gitlab.com/linked-archi/linked-archi-meta/-/tree/main/examples/custom-metamodel), which
+Worked end to end against the [custom-metamodel example](https://github.com/linked-archi/meta-index/tree/main/site/examples/custom-metamodel), which
 extends ArchiMate 4.0 with `cp:Microservice`, `cp:API`, `cp:MessageBroker`,
 `cp:Container` and `cp:resilienceLevel`. The result is
 `skills/linked-archi-profile/assets/profiles/examples/cloudplatform.yaml` — about

@@ -3,7 +3,7 @@
 Agent skills for querying an architecture knowledge graph — one built by converting
 ArchiMate, BPMN, C4/Structurizr, Backstage and LeanIX models into RDF against the
 [meta.linked.archi](https://meta.linked.archi) ontologies with the
-[Linked.Archi converters](https://gitlab.com/linked-archi/linked-archi-tools/converters/converters).
+[Linked.Archi converters](https://github.com/linked-archi/converters).
 
 **Documentation: <https://linked-archi.github.io/linked-archi-apm/>** — the skills, all 44
 templates, the analysis patterns, and a worked conversational-analysis walkthrough.
