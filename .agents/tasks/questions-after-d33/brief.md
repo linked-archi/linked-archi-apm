@@ -12,7 +12,7 @@ Target: linked-archi-apm 0.11.0.
 ## Hard constraints
 
 - Never commit, stage, stash or push; the user commits. See
-  `/Users/kalin.maldzhanski/data/linked.archi/.kiro/steering/no-autonomous-commits.md`.
+  `.kiro/steering/no-autonomous-commits.md` at the workspace root.
 - Run `git status` before editing anything, in every repo you touch, and never revert a change you did not make.
 - `.linked-archi-cache/` in this repo holds real company data from an audit. Exclude it from every search
   (`grep --exclude-dir=.linked-archi-cache`, `rg -g '!.linked-archi-cache'`), never open it, and never repeat
@@ -27,9 +27,9 @@ Target: linked-archi-apm 0.11.0.
 
 ## Background (verified 2026-11-04)
 
-- meta: `/Users/kalin.maldzhanski/data/linked.archi/linked-archi-meta`, at `fa3e69e` (pushed), which holds
-  everything below. Run every step against it: `make questions META=/Users/kalin.maldzhanski/data/linked.archi/linked-archi-meta`
-  (the Makefile's default, `../../../linked-archi-meta`, resolves to the same directory).
+- meta: the `linked-archi-meta` checkout at the workspace root, at `fa3e69e` (pushed), which holds
+  everything below. Run every step against it: `make questions`
+  (the Makefile's default, `META=../../../linked-archi-meta`, is that directory).
 - The published site (`https://meta.linked.archi/…`) is older: its ArchiMate 4.0 set has 20 questions, meta's
   file 24. Read meta's files, not the site.
 - meta's decision record: `linked-archi-meta/doc/guide/design-decisions.md`, DD-27/DD-28 (derivations, where they
