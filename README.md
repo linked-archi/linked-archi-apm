@@ -311,7 +311,9 @@ python3 bin/la-kg profile verify --profile profiles/acme.yaml --data out/acme.tr
 ## Adapting to your own graph
 
 Write a profile, not a fork. [ADAPTING.md](ADAPTING.md) walks the five-step path end
-to end, with a worked custom metamodel.
+to end, with a worked custom metamodel. To design the metamodel itself,
+[linked-archi-metamodelling](https://github.com/linked-archi/linked-archi-metamodelling) has an
+agent draft it in Metamodel Studio, which writes the manifest and the shapes these skills read.
 
 ## Documentation
 
