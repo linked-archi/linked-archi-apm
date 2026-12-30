@@ -65,7 +65,7 @@ The terms that exist, against the ones an author reasonably reaches for first:
 | one `am:` ArchiMate namespace | `am: .../archimate3/onto#` and `am4: .../archimate4/onto#`, versioned separately |
 | `relSource` / `relTarget` | `arch:source` / `arch:target`. The others belong to a withdrawn `rdf:Statement` design the converters dropped |
 | a `relType` property | `rdf:type` on the qualified relationship. There is no `arch:relType` |
-| a single native-id property | `skos:notation`, except BPMN which uses `bpmn:id` |
+| a single native-id property | `dcterms:identifier` since the converters' 1.4.0 and `skos:notation` before, except BPMN which uses `bpmn:id` |
 | a `sourceNotation` property | `arch:modelConformsToMetamodel`, pointing at an `arch:Metamodel` |
 | one lifecycle property | `adms:status` at model level, about the *conversion*, plus notation-specific element lifecycle |
 | short graph names like `g:semantic` | `{base}{notation}/{modelId}/graph/{semantic,views,provenance}` — and **no validation graph exists**, see F4 |
@@ -1219,7 +1219,9 @@ flag produces both, so the two capabilities move together.
 
 **A5. Native identifiers differ by notation.** `skos:notation` in ArchiMate,
 Backstage, LeanIX, PlantUML and Structurizr; **`bpmn:id` in BPMN**, where
-`skos:notation` count is 0. Hence the fallback chain.
+`skos:notation` count is 0. Hence the fallback chain. The converters write the source's
+identifier as `dcterms:identifier` since 1.4.0, so the chain begins with that term, and
+`skos:notation` stays in it for output written before.
 
 **A6. Ownership, identity and lifecycle are absent or notation-specific.** Across
 all six files: `arch:conceptOwner` 0, `owl:sameAs` 0, `skos:exactMatch` 0.
@@ -1329,9 +1331,9 @@ Recorded so they are not re-litigated. Each looked like a defect and is not.
   No template joins on the scheme value; `core/classified-by` walks `skos:broader` from a
   concept parameter instead.
 - **`notations.bpmn.native_id: bpmn:id`.** Accurate for the output it describes — see
-  **A5**, where BPMN's `skos:notation` count is 0 — and the role-level chain covers both
-  spellings. Newer output carries `skos:notation` instead, because `emitSkosNotation`
-  defaults on, so both shapes are real. The per-notation entry is also not consumed by the
+  **A5**, where BPMN's `skos:notation` count is 0 — and the role-level chain covers every
+  spelling. A conversion with `--emit-identifiers` carries `dcterms:identifier` instead (a
+  `skos:notation` before the converters' 1.4.0), so both shapes are real. The per-notation entry is also not consumed by the
   runtime; only `metamodel` is.
 - **`notation/c4/containers` and direct relationship triples.** It uses
   `c4:hasContainer` / `c4:hasComponent` / `arch:hasPart`, which the Structurizr emitter

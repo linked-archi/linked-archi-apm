@@ -183,10 +183,18 @@ roles:
   literal_form: skosxl:literalForm
   presentation_context: arch:inPresentationContext
   definition: skos:definition
-  # Native source id. skos:notation across ArchiMate, Backstage, LeanIX,
-  # PlantUML and Structurizr; BPMN carries bpmn:id instead, so both are listed
-  # and {{ROLES:native_id}} covers a mixed dataset.
-  native_id: [skos:notation, bpmn:id]
+  # The id that a thing has in its source. Three terms, so that one profile reads all of these:
+  #
+  #   dct:identifier   what the converters write since 1.4.0
+  #   skos:notation    what they wrote before. They still write it for the number that a
+  #                    Structurizr workspace gives an element, and for a name that a
+  #                    converter composes, such as that of a Backstage relationship
+  #   bpmn:id          what BPMN output carries
+  #
+  # The order matters. An element of a Structurizr workspace can have two ids: the name
+  # that its author gave it and the number. The templates that list elements return the
+  # first of the terms here that an element has, so each element has one row.
+  native_id: [dct:identifier, skos:notation, bpmn:id]
 
   # --- Core typing ---------------------------------------------------------
   concept_class: arch:ModelConcept
@@ -469,7 +477,7 @@ notations:
     label: ArchiMate
     metamodel: https://meta.linked.archi/archimate3/metamodel#ArchiMate3.2
     namespace: am
-    native_id: skos:notation
+    native_id: dct:identifier
   bpmn:
     label: BPMN 2.0
     metamodel: https://meta.linked.archi/bpmn/metamodel#BPMN2
@@ -479,12 +487,14 @@ notations:
     label: C4 / Structurizr
     metamodel: https://meta.linked.archi/c4/metamodel#C4Model
     namespace: c4
+    # The number that every element of a workspace has. Its dct:identifier is the name that
+    # the author gave it, which not every workspace has.
     native_id: skos:notation
   backstage:
     label: Backstage
     metamodel: https://meta.linked.archi/backstage/metamodel#BackstageCatalog
     namespace: bs
-    native_id: skos:notation
+    native_id: dct:identifier
     element_lifecycle: bs:lifecycleState
   leanix:
     label: LeanIX
@@ -497,13 +507,13 @@ notations:
     # here is invisible rather than loud.
     metamodel: https://meta.linked.archi/leanix/metamodel#LeanIXv4
     namespace: lmm
-    native_id: skos:notation
+    native_id: dct:identifier
     element_lifecycle: lmm:factSheetStatus
   plantuml:
     label: PlantUML
     metamodel: https://meta.linked.archi/uml/metamodel#UML2
     namespace: uml
-    native_id: skos:notation
+    native_id: dct:identifier
 
 # ---------------------------------------------------------------------------
 # Taxonomies

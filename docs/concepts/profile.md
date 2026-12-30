@@ -59,7 +59,7 @@ because a template that names a term is a template that works on one dataset.
 ```yaml
 roles:
   label: skos:prefLabel                    # one IRI
-  native_id: [skos:notation, bpmn:id]      # a list, in preference order
+  native_id: [dct:identifier, skos:notation, bpmn:id]   # a list, in preference order
   owner: null                              # declared, deliberately unbound
 ```
 
@@ -71,8 +71,9 @@ Three binding shapes, and the difference between them is behaviour, not style:
 | a list | several terms mean this, in preference order | becomes a SPARQL alternative path |
 | `null` | this dataset has nothing for it | any template requiring the role is **refused** |
 
-`native_id` is a list because BPMN carries its own identifier predicate while every other notation
-uses `skos:notation`. `owner` is `null` because converter output records no ownership — so
+`native_id` is a list because the id that a thing has in its source is found under three terms:
+`dct:identifier` in the converters' output since 1.4.0, `skos:notation` in older output, and
+`bpmn:id` in BPMN. `owner` is `null` because converter output records no ownership — so
 `core/coverage-gaps` asking about owners is refused with a reason, rather than run to return nothing.
 
 ### The 71 roles the default profile binds
@@ -190,10 +191,10 @@ group under the other. Roles expanded to full IRIs in both. One template, two da
 
 ### A list-bound role and a membership mode
 
-`{{PATH:native_id}}` under the default profile, where `native_id` binds two IRIs:
+`{{PATH:native_id}}` under the default profile, where `native_id` binds three IRIs:
 
 ```sparql
-OPTIONAL { ?element <http://www.w3.org/2004/02/skos/core#notation>|<https://meta.linked.archi/bpmn/onto#id> ?nativeId }
+OPTIONAL { ?element <http://purl.org/dc/terms/identifier>|<http://www.w3.org/2004/02/skos/core#notation>|<https://meta.linked.archi/bpmn/onto#id> ?nativeId }
 ```
 
 `{{MEMBERSHIP:element}}` is the clearest case of the profile carrying a *decision* rather than a

@@ -183,7 +183,7 @@ them: `label`, `concept_class`, `element_class`, `relationship_class`, `rel_sour
 | Role | Default | Why |
 |---|---|---|
 | `label` | `skos:prefLabel` | Not `rdfs:label`. A query on the wrong one returns zero rows and looks like an empty result rather than a mistake. |
-| `native_id` | `[skos:notation, bpmn:id]` | A chain because BPMN uses `bpmn:id` while every other notation uses `skos:notation`. `{{ROLES:native_id}}` covers a mixed dataset. |
+| `native_id` | `[dct:identifier, skos:notation, bpmn:id]` | A chain because the converters write a source id as `dct:identifier` since 1.4.0 and wrote it as `skos:notation` before, while BPMN output carries `bpmn:id`. `{{ROLES:native_id}}` covers a mixed dataset. The order counts: a Structurizr element can have a `dct:identifier` (the name its author gave it) and a `skos:notation` (a number), and the templates that list elements return the first. |
 | `rel_source` / `rel_target` | `arch:source` / `arch:target` | `arch:relSource` and `arch:relTarget` are the withdrawn `rdf:Statement` design and are deliberately absent. |
 | `rel_type` | `rdf:type` | There is no `arch:relType` predicate. A relationship's kind is an `rdf:type` on the qualified node alongside `arch:QualifiedRelationship` — `am:Access`, `bpmn:SequenceFlow`, `bs:Ownership`. |
 | `element_lifecycle` | `[bs:lifecycleState, lmm:factSheetStatus]` | No core lifecycle predicate exists. Each notation spells it differently, and ArchiMate output carries none. |

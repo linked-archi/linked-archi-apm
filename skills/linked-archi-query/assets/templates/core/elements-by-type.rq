@@ -18,14 +18,21 @@
 # hop, C4's stops at folder/Elements, so the column was populated for some notations
 # and empty for others with nothing marking the difference.
 #
+# ?nativeId is one id per element, although an element can have two: a Structurizr
+# element can have the name that its author gave it and a number. The first term that the
+# profile lists for native_id wins, and the others are read where an element has no such
+# id. Without that, an element with two ids would have two rows and be counted twice.
+#
 # Parameters: TYPE_IRI, LIMIT
 {{PREFIXES}}
-SELECT ?element ?label ?nativeId ?model
+SELECT DISTINCT ?element ?label ?nativeId ?model
 WHERE {
   {{GRAPH_OPEN:semantic}}
     ?element a {{TYPE_IRI}} .
     OPTIONAL { ?element {{ROLE:label}} ?label }
-    OPTIONAL { ?element {{PATH:native_id}} ?nativeId }
+    OPTIONAL { ?element {{ROLE:native_id}} ?firstId }
+    OPTIONAL { ?element {{PATH:native_id}} ?anyId }
+    BIND(COALESCE(?firstId, ?anyId) AS ?nativeId)
     OPTIONAL { {{MEMBERSHIP:element}} }
   {{GRAPH_CLOSE}}
 }

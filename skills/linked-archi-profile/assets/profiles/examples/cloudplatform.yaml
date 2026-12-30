@@ -41,7 +41,7 @@ notations:
     label: Cloud Platform
     metamodel: https://meta.linked.archi/examples/cloudplatform/metamodel#CloudPlatformMetamodel
     namespace: cp
-    native_id: skos:notation
+    native_id: dct:identifier
 
 taxonomies:
   - scheme: https://meta.linked.archi/examples/cloudplatform/tax

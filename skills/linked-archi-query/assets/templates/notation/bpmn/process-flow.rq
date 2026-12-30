@@ -11,9 +11,10 @@
 # the pairs as edges and assemble the order yourself. The start event is the one no
 # flow targets.
 #
-# BPMN carries its native identifier as bpmn:id rather than skos:notation, which is
-# why the profile binds native_id as a chain. {{PATH:native_id}} covers both, so
-# this template works unchanged in a dataset mixing BPMN with other notations.
+# BPMN carries its native identifier as bpmn:id and the other notations theirs as
+# dct:identifier, or as skos:notation in older output, which is why the profile binds
+# native_id as a chain. {{PATH:native_id}} covers them all, so this template works
+# unchanged in a dataset mixing BPMN with other notations.
 #
 # Qualified resources may include unconfirmed proposals when derivations are
 # loaded into the selected graphs. Endpoints alone do not assert a relationship.

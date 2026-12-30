@@ -356,8 +356,11 @@ class TestTermResolution(unittest.TestCase):
 
     def test_chain_preserves_order(self):
         chain = self.profile.expand_role("native_id")
-        self.assertEqual(chain[0], "http://www.w3.org/2004/02/skos/core#notation")
-        self.assertIn("https://meta.linked.archi/bpmn/onto#id", chain)
+        self.assertEqual(chain, [
+            "http://purl.org/dc/terms/identifier",
+            "http://www.w3.org/2004/02/skos/core#notation",
+            "https://meta.linked.archi/bpmn/onto#id",
+        ])
 
     def test_absolute_iri_passes_through(self):
         self.assertEqual(
