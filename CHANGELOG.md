@@ -10,6 +10,13 @@ workflow publishes exactly this text, so what is written here is what a consumer
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-30
+
+For models from the converters' 1.4.0 and later, which write the id that an element has in its
+source as a `dcterms:identifier`: an element is found by that id again. Output of earlier
+converters is read as before. Two new questions follow the dependencies of an element in either
+direction.
+
 ### Added
 
 - Two model questions with templates of the same name: `core/what-depends-on-it` and
@@ -33,6 +40,9 @@ workflow publishes exactly this text, so what is written here is what a consumer
   The converter also states the referenced view's `arch:inView` the referencing view:
   `core/view-contents-semantic` still returns elements only, and `core/view-usage-semantic`
   given a view as its focus now answers which views reference it.
+- The README names [linked-archi-metamodelling](https://github.com/linked-archi/linked-archi-metamodelling)
+  for designing a metamodel of your own, and the links to the converters and to the
+  custom-metamodel example go to their repositories on GitHub.
 
 ### Fixed
 
@@ -868,7 +878,8 @@ converters against the meta.linked.archi ontologies.
   for SHACL validation, and `git` for Git acquisition. Endpoint and HTTPS transport use
   the standard library. No mandatory MCP server.
 
-[Unreleased]: https://github.com/linked-archi/linked-archi-apm/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/linked-archi/linked-archi-apm/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/linked-archi/linked-archi-apm/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/linked-archi/linked-archi-apm/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/linked-archi/linked-archi-apm/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/linked-archi/linked-archi-apm/compare/v0.9.1...v0.10.0
