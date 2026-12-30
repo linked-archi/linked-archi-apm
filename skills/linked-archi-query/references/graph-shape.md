@@ -158,7 +158,7 @@ readable. Reach for the `OPTIONAL` form when the candidate set is large or unkno
 ```turtle
 <.../element/id-861>
     a arch:Element, arch:ModelConcept, am:ApplicationComponent ;
-    skos:notation "id-861" ;
+    dct:identifier "id-861" ;
     skos:prefLabel "Gestion de données de polices"@fr ;
     arch:inModel <.../model/archisurance/model> ;
     dct:isPartOf <.../model/archisurance/model> .
@@ -169,8 +169,11 @@ readable. Reach for the `OPTIONAL` form when the candidate set is large or unkno
   result rather than a mistake.
 - **Elements are multi-typed**: a core class plus a notation class. Filtering the core
   classes out leaves the one that carries meaning.
-- **The native id is `skos:notation`** — except BPMN, which uses `bpmn:id`. The profile
-  binds both as a chain.
+- **The native id is `dct:identifier`** — except BPMN, which uses `bpmn:id`. Converters
+  before 1.4.0 wrote it as `skos:notation`. The profile binds the three as a chain.
+- **`skos:notation` is a name that the source does not give as an id**: the number that a
+  Structurizr workspace gives an element, a folder's path, or the name that a converter
+  composes for a Backstage or PlantUML relationship.
 - `skos:definition` carries the description. `schema:keywords` carries a notation's own
   tags, used by PlantUML and LeanIX.
 
@@ -191,7 +194,7 @@ Four things that are not interchangeable:
 |---|---|
 | `skos:exactMatch` | A corresponding record in another register. Prefer this. |
 | `owl:sameAs` | The two IRIs *are* one thing. Merges everything said about both; unforgiving of a mistake. |
-| `skos:notation` | The identifier the source tool used. |
+| `dct:identifier` | The identifier the source tool used. In output of converters before 1.4.0 it is `skos:notation`. |
 | `schema:url` | A link to a page about the element. |
 
 When a cross-notation join comes back empty, the cause is almost always a missing

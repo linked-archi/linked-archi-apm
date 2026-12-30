@@ -60,7 +60,8 @@ these keys:
   "fingerprint": "3f9a1c72b48e05d6",
   "roles": {
     "label": ["http://www.w3.org/2004/02/skos/core#prefLabel"],
-    "native_id": ["http://www.w3.org/2004/02/skos/core#notation",
+    "native_id": ["http://purl.org/dc/terms/identifier",
+                  "http://www.w3.org/2004/02/skos/core#notation",
                   "https://meta.linked.archi/bpmn/onto#id"],
     "owner": null
   },

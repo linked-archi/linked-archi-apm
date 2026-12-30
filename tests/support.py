@@ -162,6 +162,56 @@ def qualified_only() -> Path:
     return _QUALIFIED[0]
 
 
+_WITH_IDENTIFIERS: list = []
+
+
+def with_identifiers() -> Path:
+    """``base.trig`` with source ids as the converters write them since 1.4.0.
+
+    Since that release an id that the source gives is a ``dcterms:identifier``. It was a
+    ``skos:notation`` before, as in ``base.trig``. What stays a ``skos:notation``: the id of
+    a model, the path of a folder, the name that a converter composes for a Backstage
+    relationship, and the number that a Structurizr workspace gives an element or a
+    relationship. BPMN keeps ``bpmn:id``.
+
+    Each C4 element also gets the name that its author gave it, as an element of a
+    workspace written in the Structurizr DSL has, so it has two ids. Here that name is the
+    element's label without spaces: "Order Service" is ``OrderService``.
+    """
+    if not _WITH_IDENTIFIERS:
+        import tempfile
+
+        from pyoxigraph import Literal, NamedNode, Quad, RdfFormat, Store
+
+        rdf_type = NamedNode("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
+        identifier = NamedNode("http://purl.org/dc/terms/identifier")
+        store = Store()
+        store.bulk_load(path=str(BASE), format=RdfFormat.TRIG)
+
+        def is_a(quad, name: str) -> bool:
+            return Quad(quad.subject, rdf_type, NamedNode(CORE + name), quad.graph_name) in store
+
+        for quad in list(store.quads_for_pattern(None, NamedNode(SKOS + "notation"), None)):
+            notation, _, graph = quad.graph_name.value.split("/la/")[1].partition("/")
+            composed = {
+                "backstage": is_a(quad, "QualifiedRelationship"),
+                "c4": not is_a(quad, "View"),
+            }.get(notation, False)
+            if graph.endswith("graph/model") or composed:
+                continue
+            store.remove(quad)
+            store.add(Quad(quad.subject, identifier, quad.object, quad.graph_name))
+        for quad in list(store.quads_for_pattern(None, NamedNode(SKOS + "prefLabel"), None)):
+            if "/la/c4/" in quad.graph_name.value and is_a(quad, "Element"):
+                name = Literal(quad.object.value.replace(" ", ""))
+                store.add(Quad(quad.subject, identifier, name, quad.graph_name))
+        directory = tempfile.TemporaryDirectory()
+        path = Path(directory.name) / "identifiers.trig"
+        store.dump(str(path), RdfFormat.TRIG)
+        _WITH_IDENTIFIERS.extend([path, directory])
+    return _WITH_IDENTIFIERS[0]
+
+
 def load_resolved_profile(reference: str):
     """Resolve through the profile owner, then consume only the query contract."""
     from linked_archi_profile import load_profile

@@ -1085,6 +1085,68 @@ class TestViewContents(unittest.TestCase):
         self.assertEqual(rows, [])
 
 
+class TestSourceIds(unittest.TestCase):
+    """An element is found by the id it has in its source, whichever term holds that id.
+
+    The converters write ``dcterms:identifier`` since 1.4.0 and wrote ``skos:notation``
+    before. With only the older term in the profile, a search by id found nothing in newer
+    output, and an empty answer reads as "there is no such element".
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        support.requires_pyoxigraph(cls)
+        cls.profile = load_profile("linked-archi-default")
+        cls.catalog = load_catalog()
+        cls.older = support.load_fixture(BASE)
+        cls.current = support.load_fixture(support.with_identifiers())
+
+    def _rows(self, adapter, name: str, params: dict) -> list[dict]:
+        rendered = render(name, self.profile, params, catalog=self.catalog)
+        return list(adapter.execute(rendered.query).rows or [])
+
+    def test_an_element_is_found_by_its_id_in_older_and_in_current_output(self):
+        ids = {
+            "ArchiMate": "id-528",
+            "Backstage": "orders-api",
+            "BPMN": "Task_Payment",
+            "LeanIX": "a1000000-0000-4000-8000-000000000001",
+            "Structurizr": "2",
+        }
+        for notation, term in ids.items():
+            for output, adapter in (("older", self.older), ("current", self.current)):
+                with self.subTest(notation, output=output):
+                    rows = self._rows(adapter, "core/resolve-element", {"TERM": term})
+                    exact = [row for row in rows if row["rank"] == "1 exact"]
+                    self.assertTrue(exact, f"{term} not found: {rows[:3]}")
+                    self.assertEqual({row["matched"] for row in exact}, {"3 id"})
+
+    def test_a_structurizr_element_is_found_by_the_name_its_author_gave_it(self):
+        rows = self._rows(self.current, "core/resolve-element", {"TERM": "InventoryService"})
+        self.assertEqual({(row["rank"], row["matched"]) for row in rows}, {("1 exact", "3 id")})
+
+    def test_an_element_with_two_ids_has_one_row_with_the_first_that_the_profile_lists(self):
+        other = support.C4_CONTEXT_VIEW
+        cases = {
+            "core/elements-by-type": {"TYPE_IRI": C4 + "Container"},
+            "core/view-contents": {"VIEW_IRI": support.C4_VIEW},
+            "core/view-contents-semantic": {"VIEW_IRI": support.C4_VIEW},
+            "core/view-diff": {"VIEW_A_IRI": support.C4_VIEW, "VIEW_B_IRI": other},
+        }
+        for name, params in cases.items():
+            with self.subTest(name):
+                older = self._rows(self.older, name, params)
+                current = self._rows(self.current, name, params)
+                self.assertTrue(current)
+                self.assertEqual(
+                    [row["element"] for row in current], [row["element"] for row in older]
+                )
+                for row in older:
+                    self.assertEqual(row["nativeId"], row["element"].rsplit("/", 1)[1])
+                for row in current:
+                    self.assertEqual(row["nativeId"], row["label"].replace(" ", ""))
+
+
 class TestTheTwoViewRoutesAgree(unittest.TestCase):
     """Converter output states view membership twice, and the two must not disagree.
 

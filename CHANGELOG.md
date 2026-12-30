@@ -34,6 +34,23 @@ workflow publishes exactly this text, so what is written here is what a consumer
   `core/view-contents-semantic` still returns elements only, and `core/view-usage-semantic`
   given a view as its focus now answers which views reference it.
 
+### Fixed
+
+- **An element is found by the id it has in its source again.** The converters write that id as
+  a `dcterms:identifier` since 1.4.0, and the default profile knew only `skos:notation`, where
+  it was before, and `bpmn:id`. So `core/resolve-element` and `core/define-term` found nothing
+  for the id of an ArchiMate or PlantUML element, a Backstage entity or a LeanIX fact sheet, and
+  `core/elements-by-type` and the view templates returned no id. The profile role `native_id` is
+  now `[dct:identifier, skos:notation, bpmn:id]`, so output of earlier converters is read as
+  before.
+- An element with two ids has one row in `core/elements-by-type`, `core/view-contents`,
+  `core/view-contents-semantic` and `core/view-diff`, with the first id that the profile lists.
+  An element of a workspace written in the Structurizr DSL has two: the name that its author gave
+  it and a number. The name is the one returned.
+
+A profile of your own that extends `linked-archi-default` and binds `native_id` itself keeps its
+binding. Add `dct:identifier` to it if you query output of converters 1.4.0 or later.
+
 ## [0.12.0] - 2026-11-20
 
 Ready for the converters' next release, which names every model `{ns}model`

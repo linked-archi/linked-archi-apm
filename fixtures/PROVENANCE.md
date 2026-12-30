@@ -212,7 +212,9 @@ What the mix deliberately preserves:
 - Four graph roles, and models that have only three. Backstage and LeanIX output
   carries no views graph, which is why `capabilities.views_graph` is `partial` and
   why `core/view-usage` returning nothing can mean "this notation has no diagrams".
-- Both native-id spellings: `skos:notation` for most notations, `bpmn:id` for BPMN.
+- Both native-id spellings of its time: `skos:notation` for most notations, `bpmn:id` for
+  BPMN. The converters write `dcterms:identifier` in place of the first since 1.4.0.
+  `support.with_identifiers()` derives that output from `base.trig` when a test needs it.
 - Language-tagged labels in more than one language (`@en`, and `@fr` from
   Archisurance).
 - Views with geometry and views without it. Both notations draw `archvis:ArchNode`s

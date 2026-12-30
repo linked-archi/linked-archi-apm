@@ -41,6 +41,11 @@
 # than failing, so every row would arrive with an empty types column while the row
 # count still looked right.
 #
+# ?nativeId is one id per element, although an element can have two: a Structurizr
+# element can have the name that its author gave it and a number. The first term that the
+# profile lists for native_id wins, and the others are read where an element has no such
+# id. Without that, an element with two ids would have two rows and be counted twice.
+#
 # Get VIEW_IRI from core/views rather than constructing it.
 #
 # Parameters: VIEW_IRI, LIMIT
@@ -53,7 +58,9 @@ WHERE {
              a {{ROLE:element_class}} ;
              a ?type .
     OPTIONAL { ?element {{PATH:label}} ?label }
-    OPTIONAL { ?element {{PATH:native_id}} ?nativeId }
+    OPTIONAL { ?element {{ROLE:native_id}} ?firstId }
+    OPTIONAL { ?element {{PATH:native_id}} ?anyId }
+    BIND(COALESCE(?firstId, ?anyId) AS ?nativeId)
   {{GRAPH_CLOSE}}
 }
 GROUP BY ?element ?label ?nativeId

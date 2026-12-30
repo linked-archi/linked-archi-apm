@@ -409,7 +409,7 @@ def derive_profile(
         entry: dict[str, Any] = {
             "label": info.label or name,
             "metamodel": info.iri,
-            "native_id": "skos:notation",
+            "native_id": "dct:identifier",
         }
         ontologies = info.assets.get("modelConcepts", [])
         if ontologies:
